@@ -1,0 +1,278 @@
+/* ==========================================================================
+   PRINT — A4 dossier for the zine portfolio
+   Anyone can print the page or save it as a PDF and get a clean document
+   rather than a screenshot of a website: no textures, tears, stickers,
+   tickers or shadows — just the record, in reading order.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 15mm 14mm 17mm;
+}
+
+html { font-size: 10pt; scroll-behavior: auto; }
+
+html, body {
+  overflow: visible !important;
+  background: #fff !important;
+  color: #000 !important;
+}
+
+* , *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* Force everything the screen motion hides to be visible on paper */
+.js .reveal { opacity: 1 !important; transform: none !important; }
+.js .reveal.visible > * { animation: none !important; }
+.js .hero-name .wi { transform: none !important; }
+
+.wrap { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+
+/* ---------- screen-only furniture ---------- */
+.site-head,
+.skip-link,
+.scroll-progress,
+.ticker,
+.hero-sticker,
+.hero-ribbon,
+.hero-ctas,
+.facts,
+.casual-sticker,
+.burst,
+.tape,
+.reg,
+.barcode,
+.chapter-num,
+.chapter-dots,
+.chapter-foot,
+.contact-stars,
+.contact-foot,
+.menu-toggle,
+.hero-frame::before,
+.about-frame::before,
+.contact-card::before,
+.nav-links { display: none !important; }
+
+/* ---------- type defaults ---------- */
+body { font-family: var(--font-body); font-size: 9.5pt; line-height: 1.5; }
+h1, h2, h3 { color: #000 !important; text-shadow: none !important; }
+p, li, span, cite, b, a, em, strong { color: #000; }
+a { text-decoration: none !important; }
+img { max-width: 100%; }
+
+/* ---------- cover ---------- */
+.hero { padding: 0 0 3mm !important; }
+.hero-frame {
+  border: 0 !important; border-radius: 0 !important; padding: 0 !important;
+  background: none !important; box-shadow: none !important;
+}
+.hero-meta { padding: 0 0 1.5mm; border-bottom: 0.6pt solid #000; font-size: 7pt; color: #000; justify-content: flex-start; gap: 6mm; }
+.hero-meta-c { color: #000; }
+.hero-stage { display: block !important; min-height: 0 !important; padding: 3mm 0 0 !important; }
+.hero-left { padding: 0 !important; }
+.hero-kicker { margin-bottom: 1.5mm; font-size: 7.5pt; color: #000; }
+.hero-name { font-size: 26pt !important; line-height: 1 !important; color: #000 !important; margin: 0 0 2mm !important; letter-spacing: -.02em; }
+.hero-name .hl { display: inline !important; color: #000 !important; }
+.hero-name .hl + .hl { margin-left: .25em; }
+.hero-deck { display: block !important; margin-top: 3mm; padding-top: 2.5mm; border-top: 0.6pt solid #000; }
+.hero-statement { font-size: 12.5pt !important; line-height: 1.25 !important; margin-bottom: 1.5mm; max-width: none !important; }
+.hero-statement em { color: #000; }
+.hero-deck .sub { font-size: 9pt !important; line-height: 1.5 !important; max-width: none !important; }
+.hero-actions { display: none !important; }
+
+/* ---------- stats ---------- */
+.stats { padding: 4mm 0 !important; background: none !important; color: #000 !important; clip-path: none !important; }
+.stats-head { border-bottom: 0.6pt solid #000; padding-bottom: 1.5mm; }
+.stats-title { font-size: 13pt !important; color: #000 !important; }
+.stats-title::before { display: none; }
+.stats-note { font-size: 7pt !important; color: #000 !important; max-width: none; }
+.stat-strip { grid-template-columns: repeat(4, 1fr) !important; margin-top: 2.5mm !important; row-gap: 3mm; }
+.stat-item, .stat-item:nth-child(4n + 1), .stat-item:nth-child(2n + 1) { padding: 0 3mm 0 0 !important; border: 0 !important; }
+.stat-item b { font-size: 16pt !important; color: #000 !important; }
+.stat-item span { margin-top: 1mm; font-size: 7.5pt !important; line-height: 1.35; max-width: none; }
+.stat-src { margin-top: 1mm; padding-top: 0.8mm; font-size: 6.5pt !important; border-top: 0.4pt solid #999; }
+
+/* ---------- company index ---------- */
+.logos { padding: 3mm 0 !important; background: none !important; }
+.sec-head { margin-bottom: 2mm; }
+.sec-index { color: #000; font-size: 7pt; }
+.logo-row {
+  grid-template-columns: repeat(4, 1fr) !important; gap: 0 !important;
+  border: 0.6pt solid #000 !important; border-radius: 0 !important; background: none !important;
+  overflow: visible !important;
+}
+.logo-cell { min-height: 0 !important; padding: 2.5mm !important; background: none !important; border-right: 0.4pt solid #999; }
+.logo-cell:last-child { border-right: 0; }
+.logo-cell::before { display: none !important; }
+.logo-box { min-height: 0 !important; padding: 1mm 0 1.5mm !important; }
+.logo-img { max-height: 11mm !important; width: auto !important; }
+.logo-name { font-size: 9pt !important; }
+.logo-meta { font-size: 6.5pt !important; color: #000; }
+
+/* ---------- chapter covers → section headings ---------- */
+.chapter {
+  padding: 0 !important; margin: 0 0 2.5mm !important; overflow: visible !important;
+  background: none !important; color: #000 !important;
+  break-before: page; break-after: avoid;
+}
+.chapter-wrap { padding-bottom: 2mm; border-bottom: 0.6pt solid #000; }
+.chapter-meta { border-bottom: 0 !important; padding: 0 0 1mm !important; font-size: 7pt; color: #000 !important; justify-content: flex-start; gap: 5mm; }
+.chapter-kicker { margin: 0 0 1mm !important; font-size: 7pt; color: #000 !important; }
+.chapter-title { margin: 0 !important; font-size: 22pt !important; line-height: 1.02 !important; color: #000 !important; text-shadow: none !important; }
+.chapter-lead { margin-top: 1.8mm !important; padding-left: 3mm; border-left: 1pt solid #000 !important; font-size: 9pt !important; line-height: 1.45 !important; color: #000 !important; max-width: none; }
+
+/* ---------- work: chain + case files ---------- */
+.work-body, .skills-body, .cred-body { padding: 0 !important; background: none !important; }
+.chain { border: 0.6pt solid #000 !important; border-radius: 0 !important; padding: 2.5mm !important; overflow: visible !important; break-inside: avoid; }
+.chain-head { display: block !important; margin-bottom: 2mm; }
+.chain-label { display: inline-block; background: none !important; color: #000 !important; padding: 0 !important; font-size: 11pt !important; margin-bottom: 1mm; }
+.chain-lead { font-size: 8.5pt; line-height: 1.45; max-width: none; }
+.chain-row { grid-template-columns: repeat(3, 1fr) !important; gap: 2.5mm !important; }
+.chain-node { border: 0.4pt solid #000 !important; border-radius: 0 !important; padding: 2mm !important; background: none !important; }
+.chain-node::after { display: none !important; }
+.chain-num { font-size: 7pt; margin-bottom: 0.6mm; }
+.chain-sys { font-size: 10pt !important; }
+.chain-what { font-size: 8pt; margin-top: 0.6mm; }
+.chain-where { margin-top: 1.2mm; padding-top: 0.8mm; font-size: 6.8pt; border-top: 0.4pt solid #999; }
+
+.cases { display: block !important; margin-top: 0 !important; }
+.case {
+  display: block !important; border: 0 !important; border-top: 0.6pt solid #000 !important;
+  border-radius: 0 !important; overflow: visible !important; background: none !important;
+  padding: 3mm 0 !important; break-inside: avoid;
+}
+.case:first-child { border-top: 0 !important; padding-top: 2mm !important; }
+.case-rail {
+  display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: baseline;
+  gap: 1.5mm 4mm !important; padding: 0 0 1.2mm !important; background: none !important; color: #000 !important;
+}
+.case-rail::after { display: none !important; }
+.case-no { font-size: 12pt !important; line-height: 1 !important; color: #000 !important; }
+.case-word { font-size: 7pt !important; color: #000 !important; }
+.case-rail .tag-ink, .case-rail .tag-line { background: none !important; color: #000 !important; border-color: #000 !important; }
+.tag { border: 0.4pt solid #000 !important; padding: 0.4mm 1.8mm !important; font-size: 6.5pt !important; }
+.tag-red { background: none !important; color: #000 !important; }
+.case-org { margin: 0 0 0 auto !important; font-size: 8pt; color: #000 !important; }
+.case-main { padding: 0 !important; }
+.case-main h3 { font-size: 13pt !important; line-height: 1.15 !important; margin-bottom: 1mm; }
+.case-meta { margin-top: 0 !important; font-size: 7pt !important; color: #000 !important; }
+.case-main .desc { margin-top: 1.5mm !important; font-size: 9pt !important; line-height: 1.5 !important; max-width: none; }
+.case-points { margin-top: 1.5mm !important; gap: 0.6mm !important; }
+.case-points li { font-size: 8.5pt !important; line-height: 1.45; padding-left: 4mm !important; }
+.case-points li::before { color: #000 !important; line-height: 1.6; }
+.pull-quote { margin: 2mm 0 0 !important; padding: 0.8mm 0 0.8mm 3.5mm !important; background: none !important; border: 0 !important; border-left: 1.2pt solid #000 !important; border-radius: 0 !important; }
+.pull-quote p { font-size: 10pt !important; line-height: 1.4; }
+.pull-quote cite { font-size: 6.8pt !important; color: #333 !important; margin-top: 0.6mm; }
+.case-result { display: block !important; margin-top: 2mm !important; padding: 1.5mm 2mm !important; background: none !important; border: 0.4pt solid #000 !important; border-radius: 0 !important; font-size: 8.5pt !important; }
+.case-result b { background: none !important; color: #000 !important; padding: 0 !important; margin-right: 1.5mm; font-size: 7.5pt !important; }
+
+/* ---------- document links: show the file path ---------- */
+.doc-links, .t-docs { gap: 0.8mm 4mm !important; margin-top: 1.6mm !important; }
+.doc-links a, .t-docs a, .cred-link {
+  display: inline !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; font-size: 8pt !important; font-weight: 700; gap: 0 !important;
+}
+.doc-links a::before, .t-docs a::before { content: "" !important; display: none !important; }
+.doc-links a::after, .t-docs a::after, .cred-link::after {
+  content: " — " attr(href) !important;
+  font-family: var(--font-body); font-weight: 400; font-size: 7pt; color: #444 !important; word-break: break-all;
+}
+
+/* ---------- skills ---------- */
+.skill-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 2.5mm !important; }
+.skill, .skill--ink {
+  border: 0.4pt solid #000 !important; border-radius: 0 !important; padding: 2.5mm !important;
+  background: none !important; color: #000 !important; break-inside: avoid;
+}
+.skill-top { margin-bottom: 0.8mm; }
+.skill-num, .skill--ink .skill-num { font-size: 7pt !important; color: #000 !important; }
+.skill-mark, .skill--ink .skill-mark { display: none; }
+.skill h3 { font-size: 11pt !important; }
+.chips { margin-top: 1.2mm !important; gap: 1mm !important; }
+.chip, .skill--ink .chip { border: 0.4pt solid #666 !important; background: none !important; color: #000 !important; padding: 0.5mm 1.8mm !important; font-size: 7.5pt !important; }
+
+/* ---------- credentials ---------- */
+.cred-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 2.5mm !important; }
+.cred { border: 0.4pt solid #000 !important; border-radius: 0 !important; padding: 2.5mm !important; break-inside: avoid; display: block !important; }
+.cred-top { margin-bottom: 1mm; }
+.cred-no { font-size: 13pt !important; }
+.cred-no::after { display: none; }
+.cred h3 { font-size: 10pt !important; }
+.issuer { margin-top: 0.8mm; font-size: 6.8pt !important; color: #333 !important; }
+.detail { margin-top: 0.8mm; font-size: 8pt !important; line-height: 1.45; }
+.cred-link { display: inline-block !important; margin-top: 1.2mm !important; }
+.lang-strip {
+  display: flex !important; flex-wrap: wrap; gap: 1mm 4mm !important;
+  margin-top: 2.5mm !important; padding: 2mm 3mm !important;
+  background: none !important; color: #000 !important; border: 0.4pt solid #000 !important; border-radius: 0 !important;
+  font-size: 8.5pt !important;
+}
+.lang-strip b { color: #000 !important; font-size: 7.5pt !important; }
+.lang-strip span::before { display: none; }
+.lang-strip a { display: inline !important; background: none !important; color: #000 !important; padding: 0 !important; font-size: 7.5pt !important; margin-left: 0 !important; }
+.lang-strip a::after { content: " — " attr(href); font-family: var(--font-body); text-transform: none; letter-spacing: 0; color: #444; font-weight: 400; word-break: break-all; }
+
+/* ---------- experience ---------- */
+.xp { padding: 0 !important; background: none !important; }
+.chapter--paper { padding: 0 !important; margin-bottom: 2mm !important; }
+.timeline { padding-left: 4mm !important; gap: 0 !important; }
+.timeline::before { background: #999 !important; opacity: 1 !important; width: 0.5pt !important; top: 2mm; bottom: 2mm; }
+.timeline::after { display: none !important; }
+.t-group-label {
+  display: block !important; margin: 2.5mm 0 0.8mm !important; padding: 0 !important;
+  background: none !important; color: #000 !important; font-size: 10pt !important;
+  break-after: avoid;
+}
+.t-group-label::before { display: none; }
+.t-item {
+  display: block !important; padding: 2mm 0 !important; margin: 0 !important;
+  border: 0 !important; border-top: 0.5pt solid #999 !important; border-radius: 0 !important;
+  break-inside: avoid;
+}
+.t-item::before { display: none !important; }
+.t-period { display: inline-block !important; margin: 0 0 0.6mm !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 7.5pt !important; font-weight: 700; color: #000 !important; }
+.t-item h3 { font-size: 11.5pt !important; margin-bottom: 0.4mm; }
+.t-org { font-size: 8pt !important; color: #000 !important; margin: 0 0 1mm !important; }
+.t-item ul { margin: 0 !important; gap: 0.5mm !important; }
+.t-item li { font-size: 8.5pt !important; line-height: 1.45; padding-left: 4mm !important; }
+.t-item li::before { color: #000 !important; line-height: 1.6; }
+.t-item .t-docs { margin-top: 1.4mm !important; }
+
+/* ---------- about ---------- */
+.about { padding: 4mm 0 0 !important; background: none !important; break-before: page; }
+.about-frame { border: 0.6pt solid #000 !important; border-radius: 0 !important; padding: 3mm !important; background: none !important; }
+.about-meta { padding: 0 0 1.2mm !important; margin-bottom: 2mm !important; border-bottom: 0.5pt solid #000 !important; font-size: 7pt; color: #000; justify-content: flex-start; gap: 5mm; }
+.about-meta-c { color: #000; }
+.about-grid { display: block !important; }
+.hello-side { display: none !important; }
+.about-copy > .kicker { font-size: 7pt; margin-bottom: 1mm; color: #000; }
+.about-headline { font-size: 14pt !important; line-height: 1.2 !important; margin-bottom: 2mm; }
+.about-headline .hl { color: #000 !important; background: none !important; padding: 0; }
+.about-copy > p:not(.kicker):not(.about-headline) { font-size: 9pt !important; line-height: 1.55 !important; max-width: none !important; }
+.about-points { grid-template-columns: repeat(2, 1fr) !important; gap: 1mm 5mm !important; margin-top: 2.5mm !important; padding-top: 2mm !important; border-top: 0.5pt solid #000 !important; }
+.about-points li { font-size: 8.5pt !important; padding-left: 4mm !important; }
+.about-points li::before { color: #000 !important; }
+
+/* ---------- contact ---------- */
+.contact { padding: 4mm 0 0 !important; background: none !important; break-before: page; }
+.contact-card { border: 0.6pt solid #000 !important; border-radius: 0 !important; padding: 4mm !important; background: none !important; color: #000 !important; text-align: left !important; }
+.contact-meta { padding: 0 0 1.2mm !important; border-bottom: 0.5pt solid #000 !important; font-size: 7pt; color: #000 !important; justify-content: flex-start; gap: 5mm; }
+.contact-meta-c { color: #000 !important; }
+.contact-kicker { font-size: 7.5pt !important; color: #000 !important; }
+.contact-title { font-size: 22pt !important; margin-top: 1mm !important; color: #000 !important; line-height: 1 !important; }
+.contact-sub { margin: 1.8mm 0 0 !important; font-size: 9pt !important; line-height: 1.5 !important; max-width: none !important; color: #000 !important; }
+.contact-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 1mm 5mm !important; margin-top: 2.5mm !important; max-width: none !important; }
+.contact-btn, .contact-btn--red, .contact-btn--ink {
+  display: block !important; padding: 0.4mm 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; color: #000 !important; break-inside: avoid;
+}
+.contact-btn svg, .contact-btn small { display: none !important; }
+.contact-btn b { font-size: 9pt !important; }
+.contact-btn[href^="http"] b::after { content: " — " attr(href); font-weight: 400; font-size: 7pt; color: #444; word-break: break-all; }
